@@ -23,7 +23,7 @@ from kgz_utils.words._common import MAX_ABS_NUMBER
 
 class TestCoreTypes:
     def test_version_and_exports(self) -> None:
-        assert kgz_utils.__version__ == "0.1.0"
+        assert kgz_utils.__version__ == "0.2.0"
         assert kgz_utils.words.number_to_words is number_to_words
 
     def test_validation_result_bool(self) -> None:

@@ -9,9 +9,22 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Planned
 
-- `inn` — validation, normalization, and parsing of Kyrgyz INN/PIN.
 - `phone` — validation, E.164 normalization, and prefix-based operator detection for `+996` numbers (with MNP awareness).
 - `plates` — validation and normalization of Kyrgyz Republic license plates.
+
+## [0.2.0] - 2026-12-30
+
+### Added
+
+- `kgz_utils.inn` module:
+  - Unified API (`validate()`, `is_valid()`, `normalize()`, `parse()`) and immutable `INNInfo` dataclass for 14-digit Kyrgyz INN/PIN identifiers.
+  - Strict calendar date validation (including leap years) restricted to `1900–2100`, ASCII-only digit checking, and separator stripping (spaces, non-breaking spaces, hyphens).
+  - Official source citations for PKM KR No. 106 (04.03.2022) and No. 207 / No. 598 (17.04.2025 / 22.09.2025), with explicit `TODO` markers for the unpublished 14th check digit algorithm (`checksum_verified=False`), legal-entity first digits `3/4/5`, and legal-entity registrar codes.
+  - Comprehensive pytest tests (`61` unit tests and `4` doctests) using strictly synthetic placeholder numbers.
+
+### Changed
+
+- Reordered `README.md` documentation to **English → Kyrgyz → Russian** and added `inn` status and usage examples across all three languages.
 
 ## [0.1.0] - 2026-12-30
 

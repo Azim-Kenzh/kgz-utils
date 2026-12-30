@@ -2,7 +2,7 @@
 
 from __future__ import annotations
 
-from kgz_utils import words
+from kgz_utils import inn, words
 from kgz_utils.exceptions import (
     INNError,
     KGUtilsError,
@@ -12,7 +12,7 @@ from kgz_utils.exceptions import (
 )
 from kgz_utils.validation import ValidationResult
 
-__version__ = "0.1.0"
+__version__ = "0.2.0"
 
 __all__ = [
     "INNError",
@@ -22,5 +22,6 @@ __all__ = [
     "ValidationError",
     "ValidationResult",
     "__version__",
+    "inn",
     "words",
 ]
