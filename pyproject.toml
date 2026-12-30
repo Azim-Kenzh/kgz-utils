@@ -8,6 +8,12 @@ version = "0.1.0"
 description = "Zero-dependency Python utilities for Kyrgyzstan: amounts and dates in Russian/Kyrgyz words, INN/PIN, +996 phones, and KR license plates."
 readme = "README.md"
 license = { file = "LICENSE" }
+authors = [
+    { name = "Azim-Kenzh", email = "azimkozho.developer@gmail.com" },
+]
+maintainers = [
+    { name = "Azim-Kenzh", email = "azimkozho.developer@gmail.com" },
+]
 requires-python = ">=3.10"
 dependencies = []
 keywords = [
@@ -39,6 +45,12 @@ classifiers = [
     "Topic :: Software Development :: Libraries :: Python Modules",
     "Typing :: Typed",
 ]
+
+[project.urls]
+Homepage = "https://github.com/Azim-Kenzh/kgz-utils"
+Repository = "https://github.com/Azim-Kenzh/kgz-utils"
+Issues = "https://github.com/Azim-Kenzh/kgz-utils/issues"
+Changelog = "https://github.com/Azim-Kenzh/kgz-utils/blob/master/CHANGELOG.md"
 
 [project.optional-dependencies]
 dev = [

@@ -1,6 +1,14 @@
 # kgz-utils
 
-Open-source Python-библиотека **без внешних зависимостей** для работы с данными и документами Кыргызстана (`Python 3.10+`).
+[![CI](https://github.com/Azim-Kenzh/kgz-utils/actions/workflows/ci.yml/badge.svg)](https://github.com/Azim-Kenzh/kgz-utils/actions/workflows/ci.yml)
+[![Python 3.10+](https://img.shields.io/badge/python-3.10%2B-blue.svg)](https://www.python.org/downloads/)
+[![License: MIT](https://img.shields.io/badge/license-MIT-green.svg)](LICENSE)
+[![Zero Dependencies](https://img.shields.io/badge/dependencies-0-brightgreen.svg)](pyproject.toml)
+[![Typed](https://img.shields.io/badge/typing-typed-blue.svg)](src/kgz_utils/py.typed)
+
+[Русский](#статус-модулей) | [Кыргызча](#кыргызча) | [English](#english)
+
+Open-source Python-библиотека **без внешних зависимостей** для работы с данными и документами Кыргызстана (`Python 3.10+`). Подходит для сайтов, CRM, ботов и бухгалтерских систем.
 
 ## Статус модулей
 
@@ -48,14 +56,164 @@ date_to_words(date(2026, 5, 9), lang="ky", month_style="standard")
 # 'эки миң жыйырма алтынчы жылдын тогузунчу майы'
 ```
 
-## Кыргызча
+## Разработка
 
-`kgz-utils` — Кыргызстан үчүн тышкы көз карандылыгы жок Python китепканасы (`Python 3.10+`). Учурда `words` модулу даяр: сандарды, сом/тыйын суммаларын жана даталарды кыргызча жана орусча сөз менен жазууга болот. Кыргызча даталарда салттуу ай аттары (Үчтүн айы, Бирдин айы, Жалган куран, ..., Бештин айы) жана расмий календардык аталыштар (`month_style="standard"`) колдоого алынат. `inn`, `phone`, `plates` модулдары иштелип жатат.
+```bash
+python3 -m venv .venv
+source .venv/bin/activate
+pip install -e ".[dev]"
 
-## English
+ruff check src tests
+ruff format --check src tests
+mypy src tests
+pytest
+pytest --doctest-modules src
+```
 
-`kgz-utils` is a zero-dependency Python 3.10+ library for Kyrgyzstan. The `words` module is available now and converts numbers, KGS (som/tyiyn) monetary amounts (accepting `Decimal`, `int`, or `str`, rejecting `float`), and dates into Russian and Kyrgyz words (supporting both traditional and standard Kyrgyz month names). The `inn`, `phone`, and `plates` modules are in development.
+Правила участия описаны в [CONTRIBUTING.md](CONTRIBUTING.md), история изменений — в [CHANGELOG.md](CHANGELOG.md), политика безопасности — в [SECURITY.md](SECURITY.md).
 
 ## Лицензия
 
-MIT
+Проект распространяется под лицензией **MIT** — разрешается свободно использовать, копировать, изменять, объединять, публиковать, распространять, сублицензировать и/или продавать копии программного обеспечения (в том числе в коммерческих проектах) при условии сохранения уведомления об авторских правах и текста лицензии.
+
+Полный текст лицензии доступен в файле [LICENSE](LICENSE).
+
+Copyright (c) 2026 Azim-Kenzh
+
+## Контакты и автор
+
+- Автор и мейнтейнер: **Azim-Kenzh**
+- Email: [azimkozho.developer@gmail.com](mailto:azimkozho.developer@gmail.com)
+- Вопросы и баг-репорты: [GitHub Issues](https://github.com/Azim-Kenzh/kgz-utils/issues)
+
+---
+
+## Кыргызча
+
+`kgz-utils` — Кыргызстандын маалыматтары жана документтери менен иштөө үчүн тышкы көз карандылыгы жок open-source Python китепканасы (`Python 3.10+`). Веб-сайттар, CRM, боттор жана бухгалтердик системалар үчүн ылайыктуу.
+
+### Модулдардын абалы
+
+- `words` — **даяр**: сандарды, сом/тыйын суммаларын жана даталарды кыргызча жана орусча сөз менен жазуу.
+- `inn` — иштелип жатат (КР ИСН/ПИН текшерүү жана талдоо).
+- `phone` — иштелип жатат (`+996` телефон номерлерин текшерүү, E.164 форматына келтирүү жана MNP эске алуу менен оператор префикстерин аныктоо).
+- `plates` — иштелип жатат (КР мамлекеттик автономерлерин текшерүү жана нормалдаштыруу).
+
+### Орнотуу
+
+```bash
+pip install kgz-utils
+```
+
+### Мисалдар (`words`)
+
+```python
+from datetime import date
+from decimal import Decimal
+
+from kgz_utils.words import amount_to_words, date_to_words, number_to_words
+
+# Сандарды сөз менен жазуу (ар дайым «бир жүз» жана «бир миң»)
+number_to_words(1250, lang="ky")
+# 'бир миң эки жүз элүү'
+
+# Сом жана тыйын суммалары (Decimal, int же str; float тыюу салынган)
+amount_to_words(Decimal("1250.50"), lang="ky", capitalize=True)
+# 'Бир миң эки жүз элүү сом 50 тыйын'
+
+amount_to_words("1250.50", lang="ky", tyiyn_as_words=True, capitalize=True)
+# 'Бир миң эки жүз элүү сом элүү тыйын'
+
+# Датаны сөз менен жазуу (салттуу жана расмий календардык ай аттары)
+date_to_words(date(2026, 5, 9), lang="ky")
+# 'эки миң жыйырма алтынчы жылдын бугу айынын тогузу'
+
+date_to_words(date(2026, 5, 9), lang="ky", month_style="standard")
+# 'эки миң жыйырма алтынчы жылдын тогузунчу майы'
+```
+
+### Лицензия жана байланыш
+
+Бул долбоор **MIT** лицензиясы менен таратылат — автордук укук эскертүүсүн жана лицензия текстин сактоо шартында эркин колдонууга, өзгөртүүгө жана коммерциялык долбоорлордо пайдаланууга болот. Толук текст: [LICENSE](LICENSE).
+
+- Copyright (c) 2026 Azim-Kenzh
+- Автор жана мейнтейнер: **Azim-Kenzh**
+- Email: [azimkozho.developer@gmail.com](mailto:azimkozho.developer@gmail.com)
+- Суроолор жана каталар: [GitHub Issues](https://github.com/Azim-Kenzh/kgz-utils/issues)
+
+---
+
+## English
+
+`kgz-utils` is a zero-dependency open-source Python (`3.10+`) utility library for Kyrgyzstan — built for websites, CRM systems, bots, and accounting software.
+
+### Module Status
+
+- `words` — **ready**: spell out numbers, KGS (som/tyiyn) monetary amounts, and calendar dates in Russian and Kyrgyz.
+- `inn` — in development (Kyrgyz INN/PIN validation, normalization, and parsing).
+- `phone` — in development (`+996` phone validation, E.164 normalization, and prefix-based operator detection with MNP awareness).
+- `plates` — in development (Kyrgyz Republic license plate validation and normalization).
+
+### Installation
+
+```bash
+pip install kgz-utils
+```
+
+### Examples (`words`)
+
+```python
+from datetime import date
+from decimal import Decimal
+
+from kgz_utils.words import amount_to_words, date_to_words, number_to_words
+
+# Numbers in words
+number_to_words(1250, lang="ru")
+# 'одна тысяча двести пятьдесят'
+
+number_to_words(1250, lang="ky")
+# 'бир миң эки жүз элүү'
+
+# KGS monetary amounts (Decimal, int, or str; float is rejected)
+amount_to_words(Decimal("1250.50"), lang="ru", capitalize=True)
+# 'Одна тысяча двести пятьдесят сомов 50 тыйынов'
+
+amount_to_words("1250.50", lang="ky", tyiyn_as_words=True, capitalize=True)
+# 'Бир миң эки жүз элүү сом элүү тыйын'
+
+# Dates in words (traditional and standard Kyrgyz month names)
+date_to_words(date(2026, 5, 9), lang="ru")
+# 'девятое мая две тысячи двадцать шестого года'
+
+date_to_words(date(2026, 5, 9), lang="ky")
+# 'эки миң жыйырма алтынчы жылдын бугу айынын тогузу'
+
+date_to_words(date(2026, 5, 9), lang="ky", month_style="standard")
+# 'эки миң жыйырма алтынчы жылдын тогузунчу майы'
+```
+
+### Development
+
+```bash
+python3 -m venv .venv
+source .venv/bin/activate
+pip install -e ".[dev]"
+
+ruff check src tests
+ruff format --check src tests
+mypy src tests
+pytest
+pytest --doctest-modules src
+```
+
+See [CONTRIBUTING.md](CONTRIBUTING.md), [CHANGELOG.md](CHANGELOG.md), and [SECURITY.md](SECURITY.md) for guidelines, release history, and vulnerability reporting.
+
+### License & Contact
+
+This project is licensed under the **MIT License** — you are free to use, copy, modify, merge, publish, distribute, sublicense, and/or sell copies of the software (including in commercial projects), provided the copyright notice and license text are included. See [LICENSE](LICENSE) for the full text.
+
+- Copyright (c) 2026 Azim-Kenzh
+- Author & maintainer: **Azim-Kenzh**
+- Email: [azimkozho.developer@gmail.com](mailto:azimkozho.developer@gmail.com)
+- Issues & feature requests: [GitHub Issues](https://github.com/Azim-Kenzh/kgz-utils/issues)
