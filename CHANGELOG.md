@@ -7,10 +7,22 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
-### Planned
+## [0.3.0] - 2026-12-31
 
-- `phone` — validation, E.164 normalization, and prefix-based operator detection for `+996` numbers (with MNP awareness).
-- `plates` — validation and normalization of Kyrgyz Republic license plates.
+### Added
+
+- `kgz_utils.phone` module:
+  - Unified API (`validate()`, `is_valid()`, `normalize()`, `parse()`) plus `detect_prefix_operator()` and immutable `PhoneInfo` dataclass for Kyrgyz `+996` phone numbers.
+  - External, independently updatable prefix table `src/kgz_utils/data/phone_prefixes.json` sourced from the ITU-T E.164 National Numbering Plan for Kyrgyzstan (updated through `2025-07-18`), with `mnp_possible` flag and explicit `TODO` notes.
+  - Support for international (`+996`, `00996`, `996`), national (`0...`), and bare 9-digit local formats, normalizing to E.164 (`+996XXXXXXXXX`) and formatted national strings.
+- `kgz_utils.plates` module:
+  - Unified API (`validate()`, `is_valid()`, `normalize()`, `parse()`) and immutable `PlateInfo` dataclass for Kyrgyz Republic license plates (modern KMS 1090 individual/legal/foreign, diplomatic, and legacy 1994–2016 formats).
+  - Cyrillic homoglyph normalization (including `КГ`/`КG`/`KГ` country code variants), region codes `01`–`11` and legacy letters `A, B, C, D, E, I, N, O, S, T, Z`, and explicit `TODO` markers for unpublished KMS 1090:2023 details.
+- Comprehensive pytest tests (`tests/test_phone.py`, `tests/test_plates.py`) and doctests using strictly synthetic placeholder data.
+
+### Changed
+
+- Updated `README.md` across English, Kyrgyz, and Russian sections to mark all four modules (`words`, `inn`, `phone`, `plates`) ready and added `phone`/`plates` usage examples.
 
 ## [0.2.0] - 2026-12-30
 

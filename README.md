@@ -14,8 +14,8 @@
 
 - `words` — **ready**: spell out numbers, KGS (som/tyiyn) monetary amounts, and calendar dates in Russian and Kyrgyz.
 - `inn` — **ready**: Kyrgyz INN/PIN format validation, normalization, and parsing (the 14th check digit is not verified because the official algorithm is not published in open KR legislation).
-- `phone` — in development (`+996` phone validation, E.164 normalization, and prefix-based operator detection with MNP awareness).
-- `plates` — in development (Kyrgyz Republic license plate validation and normalization).
+- `phone` — **ready**: `+996` phone validation, E.164 normalization, and prefix-based operator detection from external `phone_prefixes.json` (with MNP awareness).
+- `plates` — **ready**: Kyrgyz Republic license plate validation, Cyrillic homoglyph normalization, and parsing (modern KMS 1090, foreign, diplomatic, and legacy 1994–2016 formats).
 
 ## Installation
 
@@ -75,6 +75,46 @@ info = inn.parse("00101202010000")
 # info.entity_type == 'legal', info.checksum_verified is False
 ```
 
+## Examples (`phone`)
+
+Prefix tables are stored separately in `src/kgz_utils/data/phone_prefixes.json` (sourced from the ITU-T E.164 National Numbering Plan for Kyrgyzstan). Because of possible number portability (MNP) and block reallocations, `prefix_operator` does not guarantee the current serving operator (`mnp_possible=True` for mobile numbers).
+
+```python
+from kgz_utils import phone
+
+# Synthetic placeholder numbers only
+phone.is_valid("0(555) 00-00-00")
+# True
+
+phone.normalize("0(555) 00-00-00")
+# '+996555000000'
+
+info = phone.parse("+996 555 00 00 00")
+# info.prefix_operator == 'MEGA', info.mnp_possible is True
+
+phone.parse("0312 00-00-00").region
+# 'г. Бишкек'
+```
+
+## Examples (`plates`)
+
+```python
+from kgz_utils import plates
+
+# Synthetic placeholder plates only
+plates.is_valid("01 кг 123 авс")
+# True
+
+plates.normalize("01-кг-123-авс")
+# '01 KG 123 ABC'
+
+info = plates.parse("01 123 AB")
+# info.format_type == 'modern_legal', info.region_name == 'г. Бишкек'
+
+plates.normalize("в 1234 ав")
+# 'B 1234 AB'
+```
+
 ## Development
 
 ```bash
@@ -110,8 +150,8 @@ This project is licensed under the **MIT License** — you are free to use, copy
 
 - `words` — **даяр**: сандарды, сом/тыйын суммаларын жана даталарды кыргызча жана орусча сөз менен жазуу.
 - `inn` — **даяр**: КР ИСН/ПИН форматын текшерүү, нормалдаштыруу жана талдоо (14-текшерүү цифрасынын расмий алгоритми ачык жарыяланбагандыктан текшерилбейт).
-- `phone` — иштелип жатат (`+996` телефон номерлерин текшерүү, E.164 форматына келтирүү жана MNP эске алуу менен оператор префикстерин аныктоо).
-- `plates` — иштелип жатат (КР мамлекеттик автономерлерин текшерүү жана нормалдаштыруу).
+- `phone` — **даяр**: `+996` телефон номерлерин текшерүү, E.164 форматына келтирүү жана тышкы `phone_prefixes.json` аркылуу оператор префикстерин аныктоо (MNP эске алынган).
+- `plates` — **даяр**: КР мамлекеттик автономерлерин текшерүү, кирилл тамгаларын латынга келтирүү жана талдоо (КМС 1090, чет элдик, дипломатиялык жана 1994–2016 үлгүлөрү).
 
 ### Орнотуу
 
@@ -162,6 +202,34 @@ inn.parse("00101202010000").entity_type
 # 'legal'
 ```
 
+### Мисалдар (`phone`)
+
+Префикс таблицасы `src/kgz_utils/data/phone_prefixes.json` файлында сакталат. MNP мүмкүндүгүнө байланыштуу префикс учурдагы операторго кепилдик бербейт (`mnp_possible=True`).
+
+```python
+from kgz_utils import phone
+
+# Ойдон чыгарылган (тесттик) номерлер
+phone.normalize("0(555) 00-00-00")
+# '+996555000000'
+
+phone.detect_prefix_operator("+996 700 00 00 00")
+# 'O!'
+```
+
+### Мисалдар (`plates`)
+
+```python
+from kgz_utils import plates
+
+# Ойдон чыгарылган (тесттик) номерлер
+plates.normalize("01-кг-123-авс")
+# '01 KG 123 ABC'
+
+plates.normalize("в 1234 ав")
+# 'B 1234 AB'
+```
+
 ### Лицензия жана байланыш
 
 Бул долбоор **MIT** лицензиясы менен таратылат — автордук укук эскертүүсүн жана лицензия текстин сактоо шартында эркин колдонууга, өзгөртүүгө жана коммерциялык долбоорлордо пайдаланууга болот. Толук текст: [LICENSE](LICENSE).
@@ -181,8 +249,8 @@ Open-source Python-библиотека **без внешних зависимо
 
 - `words` — **готово**: числа, суммы в сомах/тыйынах и даты прописью на русском и кыргызском языках.
 - `inn` — **готово**: проверка формата, нормализация и разбор ИНН/ПИН КР (контрольная цифра пока не проверяется — алгоритм не опубликован в открытых НПА).
-- `phone` — в разработке (проверка, нормализация в E.164 и префиксы операторов `+996` с учётом MNP).
-- `plates` — в разработке (проверка и нормализация госномеров КР).
+- `phone` — **готово**: проверка, нормализация в E.164 и определение оператора по префиксу `+996` из отдельного файла `phone_prefixes.json` (с учётом MNP).
+- `plates` — **готово**: проверка, нормализация (включая кириллицу-двойники) и разбор госномеров КР (КМС 1090, иностранные, дипломатические и образец 1994–2016).
 
 ### Установка
 
@@ -241,6 +309,46 @@ inn.validate("1010120005")
 
 info = inn.parse("00101202010000")
 # info.entity_type == 'legal', info.date == date(2020, 1, 1), info.checksum_verified is False
+```
+
+### Примеры (`phone`)
+
+Таблица префиксов хранится отдельно в `src/kgz_utils/data/phone_prefixes.json` (по официальному плану нумерации ITU-T E.164 для КР). Из-за возможного переноса номера (MNP) и перераспределения блоков префикс не гарантирует текущего оператора (`mnp_possible=True` для мобильных).
+
+```python
+from kgz_utils import phone
+
+# Вымышленные тестовые номера
+phone.is_valid("0(555) 00-00-00")
+# True
+
+phone.normalize("0(555) 00-00-00")
+# '+996555000000'
+
+info = phone.parse("+996 555 00 00 00")
+# info.prefix_operator == 'MEGA', info.mnp_possible is True
+
+phone.parse("0312 00-00-00").region
+# 'г. Бишкек'
+```
+
+### Примеры (`plates`)
+
+```python
+from kgz_utils import plates
+
+# Вымышленные тестовые номера
+plates.is_valid("01 кг 123 авс")
+# True
+
+plates.normalize("01-кг-123-авс")
+# '01 KG 123 ABC'
+
+info = plates.parse("01 123 AB")
+# info.format_type == 'modern_legal', info.region_name == 'г. Бишкек'
+
+plates.normalize("в 1234 ав")
+# 'B 1234 AB'
 ```
 
 ### Разработка

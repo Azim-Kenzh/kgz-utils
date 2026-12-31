@@ -4,7 +4,7 @@ build-backend = "hatchling.build"
 
 [project]
 name = "kgz-utils"
-version = "0.2.0"
+version = "0.3.0"
 description = "Zero-dependency Python utilities for Kyrgyzstan: amounts and dates in Russian/Kyrgyz words, INN/PIN, +996 phones, and KR license plates."
 readme = "README.md"
 license = { file = "LICENSE" }
